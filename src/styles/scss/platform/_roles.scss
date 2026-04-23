@@ -1,0 +1,53 @@
+.role-landing h2 {
+  margin-bottom: 8px;
+}
+
+.role-landing p {
+  color: var(--platform-muted);
+}
+
+.role-landing__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.role-landing__cards article {
+  background: var(--platform-surface);
+  border: 1px solid var(--platform-border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.role-landing__cards h3 {
+  margin-bottom: 8px;
+}
+
+.platform-home {
+  min-height: 100vh;
+  padding: 30px;
+}
+
+.platform-home h1 {
+  margin-bottom: 12px;
+}
+
+.platform-home ul {
+  margin-top: 14px;
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.platform-home a {
+  color: var(--platform-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .role-landing__cards {
+    grid-template-columns: 1fr;
+  }
+}
