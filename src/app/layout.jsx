@@ -1,49 +1,136 @@
-import { Geist, Geist_Mono } from "next/font/google";
-import PackageScriptLoader from "@/components/platform/PackageScriptLoader";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "animate.css/animate.min.css";
-import "datatables.net-bs5/css/dataTables.bootstrap5.min.css";
-import "tabler-icons/iconfont/tabler-icons.min.css";
-import "daterangepicker/daterangepicker.css";
-import "select2/dist/css/select2.min.css";
-import "@fortawesome/fontawesome-free/css/fontawesome.min.css";
-import "@fortawesome/fontawesome-free/css/all.min.css";
-import "eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css";
-import "owl.carousel/dist/assets/owl.carousel.min.css";
-import "owl.carousel/dist/assets/owl.theme.default.min.css";
-import "primeicons/primeicons.css";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import "./globals.scss";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import Script from "next/script";
 
 export const metadata = {
-  title: "MEPSC Training Platform",
-  description: "Multi-level SASS platform for training operations",
+  title: "MEPSC Dashboard",
+  description: "Management Dashboard",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en">
       <head>
+        {/* Bootstrap CSS */}
+        <link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
+        {/* Feather CSS */}
         <link
           rel="stylesheet"
           href="/assets/plugins/icons/feather/feather.css"
         />
+        {/* animation CSS */}
+        <link rel="stylesheet" href="/assets/css/animate.css" />
+        {/* Datatable CSS */}
+        <link
+          rel="stylesheet"
+          href="/assets/css/dataTables.bootstrap5.min.css"
+        />
+        {/* Tabler Icon CSS */}
+        <link
+          rel="stylesheet"
+          href="/assets/plugins/tabler-icons/tabler-icons.css"
+        />
+        {/* Daterangepikcer CSS */}
+        <link
+          rel="stylesheet"
+          href="/assets/plugins/daterangepicker/daterangepicker.css"
+        />
+        {/* Select2 CSS */}
+        <link
+          rel="stylesheet"
+          href="/assets/plugins/select2/css/select2.min.css"
+        />
+        {/* Fontawesome CSS */}
+        <link
+          rel="stylesheet"
+          href="/assets/plugins/fontawesome/css/fontawesome.min.css"
+        />
+        <link
+          rel="stylesheet"
+          href="/assets/plugins/fontawesome/css/all.min.css"
+        />
+        {/* Datetimepicker CSS */}
+        <link
+          rel="stylesheet"
+          href="/assets/css/bootstrap-datetimepicker.min.css"
+        />
+        {/* Owl Carousel CSS */}
+        <link
+          rel="stylesheet"
+          href="/assets/plugins/owlcarousel/owl.carousel.min.css"
+        />
+        <link
+          rel="stylesheet"
+          href="/assets/plugins/owlcarousel/owl.theme.default.min.css"
+        />
+        {/* Main CSS */}
         <link rel="stylesheet" href="/assets/css/style.css" />
+
+        {/* Core Dependencies */}
+        <Script src="/assets/js/jquery-3.7.1.min.js" strategy="beforeInteractive" />
+        <Script src="/assets/js/moment.js" strategy="beforeInteractive" />
+        <Script src="/assets/js/bootstrap.bundle.min.js" strategy="beforeInteractive" />
+        
+        {/* Datatable JS */}
+        <Script
+          src="/assets/js/jquery.dataTables.min.js"
+          strategy="beforeInteractive"
+        />
+        <Script
+          src="/assets/js/dataTables.bootstrap5.min.js"
+          strategy="beforeInteractive"
+        />
       </head>
       <body>
         {children}
-        <PackageScriptLoader />
+
+        {/* Daterangepicker JS */}
+        <Script
+          src="/assets/plugins/daterangepicker/daterangepicker.js"
+          strategy="afterInteractive"
+        />
+        <Script
+          src="/assets/js/bootstrap-datetimepicker.min.js"
+          strategy="afterInteractive"
+        />
+
+        {/* Feather Icon JS */}
+        <Script src="/assets/js/feather.min.js" strategy="afterInteractive" />
+
+        {/* Slimscroll JS */}
+        <Script
+          src="/assets/js/jquery.slimscroll.min.js"
+          strategy="afterInteractive"
+        />
+
+        {/* Select2 JS */}
+        <Script
+          src="/assets/plugins/select2/js/select2.min.js"
+          strategy="afterInteractive"
+        />
+
+        {/* Owl Carousel JS */}
+        <Script
+          src="/assets/plugins/owlcarousel/owl.carousel.min.js"
+          strategy="afterInteractive"
+        />
+
+        {/* Apex Charts */}
+        <Script
+          src="/assets/plugins/apexchart/apexcharts.min.js"
+          strategy="afterInteractive"
+        />
+
+        {/* Counter Up */}
+        <Script
+          src="/assets/plugins/countup/jquery.waypoints.min.js"
+          strategy="afterInteractive"
+        />
+        <Script
+          src="/assets/plugins/countup/jquery.counterup.min.js"
+          strategy="afterInteractive"
+        />
+
+        {/* Custom JS */}
+        <Script src="/assets/js/script.js" strategy="afterInteractive" />
       </body>
     </html>
   );

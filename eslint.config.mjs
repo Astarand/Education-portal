@@ -10,9 +10,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Third-party bundled vendor scripts should not be linted.
-    "public/icon/**",
-    "public/assets/**",
   ]),
 ]);
 
